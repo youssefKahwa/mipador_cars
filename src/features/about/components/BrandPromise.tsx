@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Reveal } from "../../../components/Reveal";
-import { DashClock } from "../../../components/DashClock";
+import { SteeringWheel } from "../../../components/SteeringWheel";
 import { guillochePatternStyle } from "../../../config/patterns";
 
 const BrandPromise = () => {
@@ -43,7 +43,7 @@ const BrandPromise = () => {
 
           <Reveal delay={0.15} className="relative h-[480px] rounded-3xl overflow-hidden bg-gradient-brand-deep flex items-center justify-center">
             <div className="absolute inset-0 opacity-[0.4]" style={guillochePatternStyle(72)} aria-hidden="true" />
-            <DashClock size={280} className="relative w-[55%] max-w-[280px] h-auto" />
+            <SteeringWheel size={280} className="relative w-[55%] max-w-[280px] h-auto" />
             <div className="absolute inset-0 bg-gradient-to-t from-chrome-deep/60 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8">
               <p className="text-white/50 text-xs font-black uppercase tracking-widest mb-2">

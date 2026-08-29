@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { DashClock } from "../../../components/DashClock";
+import { SteeringWheel } from "../../../components/SteeringWheel";
 import { guillochePatternStyle } from "../../../config/patterns";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -44,7 +44,7 @@ const VisionSection = () => {
         {/* Split: image + narrative */}
         <div className="grid md:grid-cols-[1fr_1.3fr] gap-8 md:gap-16 items-start">
 
-          {/* Live dashboard clock — code-drawn, no photography dependency */}
+          {/* Interactive steering wheel — code-drawn, no photography dependency */}
           <motion.div
             className="relative h-[440px] md:h-[700px] rounded-3xl overflow-hidden bg-gradient-brand-deep flex items-center justify-center"
             initial={{ opacity: 0, x: -32 }}
@@ -53,7 +53,7 @@ const VisionSection = () => {
             transition={{ duration: 0.9, ease: EASE }}
           >
             <div className="absolute inset-0 opacity-[0.4]" style={guillochePatternStyle(80)} aria-hidden="true" />
-            <DashClock size={360} className="relative w-[65%] max-w-[360px] h-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
+            <SteeringWheel size={360} className="relative w-[65%] max-w-[360px] h-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
             <div className="absolute inset-0 bg-gradient-to-t from-chrome-deep/80 via-chrome-deep/15 to-transparent" />
             <div className="absolute top-6 left-6">
               <div className="bg-black/25 backdrop-blur-md border border-white/10 px-4 py-2 rounded-xl">

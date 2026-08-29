@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { guillochePatternStyle } from "../../../config/patterns";
-import { DashClock } from "../../../components/DashClock";
+import { SteeringWheel } from "../../../components/SteeringWheel";
 
 const HeroSection = () => {
   const { t } = useTranslation();
@@ -32,18 +32,19 @@ const HeroSection = () => {
           <div className="absolute inset-0 opacity-[0.06] mix-blend-soft-light" style={{ backgroundImage: "url('/noise.svg')" }} />
         </div>
 
-        {/* The hero's signature visual — a real, live-ticking dashboard
-            clock (see DashClock.tsx), not a stock photo. Centered text is a
-            single wide column here (unlike home's two-column hero), so the
-            side-bled 620px dial needs real width to clear it — under xl it
-            sits centered in the empty space below the subcopy instead. */}
+        {/* The hero's signature visual — a steering wheel that actually
+            turns as the cursor moves (see SteeringWheel.tsx), not a stock
+            photo. Centered text is a single wide column here (unlike
+            home's two-column hero), so the side-bled 620px wheel needs
+            real width to clear it — under xl it sits centered in the
+            empty space below the subcopy instead. */}
         <div
           className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 top-[64%] scale-[0.5] opacity-[0.4]
                      xl:left-auto xl:translate-x-0 xl:top-1/2 xl:-right-16 xl:scale-100 xl:opacity-[0.55]
                      pointer-events-none"
           aria-hidden="true"
         >
-          <DashClock size={620} className="drop-shadow-[0_0_120px_rgba(154,160,172,0.25)]" />
+          <SteeringWheel size={620} className="drop-shadow-[0_0_120px_rgba(154,160,172,0.25)]" />
         </div>
 
         {/* Headline — CSS fade-in, no JS opacity gate */}
@@ -74,7 +75,7 @@ const HeroSection = () => {
         {/* Floating card — CSS slide-up, no JS */}
         <div className="hero-card-entrance absolute bottom-6 left-6 right-6 sm:right-auto lg:bottom-8 lg:left-8 z-10 sm:max-w-sm rounded-3xl bg-frost p-4 sm:p-5 flex flex-col items-stretch gap-4">
           <div className="w-full flex items-center gap-3">
-            <DashClock size={44} className="shrink-0 rounded-full" />
+            <SteeringWheel size={44} maxAngle={35} className="shrink-0" />
             <p className="text-xs leading-snug text-ink/80 font-light">{t("hero.featureCaption")}</p>
             <Link
               to={`/${currentLang}/about`}

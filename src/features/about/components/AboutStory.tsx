@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { DashClock } from "../../../components/DashClock";
+import { SteeringWheel } from "../../../components/SteeringWheel";
 import { guillochePatternStyle } from "../../../config/patterns";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -13,7 +13,7 @@ const AboutStory = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-10 md:gap-20 items-center">
 
-          {/* Live dashboard clock — code-drawn, no photography dependency */}
+          {/* Interactive steering wheel — code-drawn, no photography dependency */}
           <motion.div
             initial={{ opacity: 0, x: -32 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -22,7 +22,7 @@ const AboutStory = () => {
             className="relative h-[280px] md:h-[520px] rounded-3xl overflow-hidden order-2 md:order-1 group bg-gradient-brand-deep flex items-center justify-center"
           >
             <div className="absolute inset-0 opacity-[0.4]" style={guillochePatternStyle(72)} aria-hidden="true" />
-            <DashClock size={320} className="relative w-[70%] max-w-[320px] h-auto transition-transform duration-700 ease-out group-hover:scale-105 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
+            <SteeringWheel size={320} className="relative w-[70%] max-w-[320px] h-auto transition-transform duration-700 ease-out group-hover:scale-105 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_center,rgba(201,164,85,0.12),transparent_60%)]" />
             <div className="absolute bottom-8 left-8 transition-all duration-500 group-hover:translate-y-[-4px]">
               <p className="text-white/70 text-[10px] font-black uppercase tracking-widest">
