@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> flips every `dark:` utility.
+   Toggled by src/store/theme.store.ts, persisted to localStorage. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Brand design tokens — single source of truth for color & type ───────
+   Change a value here and it propagates everywhere (Tailwind utilities
+   like `text-ink`, `bg-champagne/15`, `border-mist` are auto-generated
+   from these). For non-Tailwind contexts (canvas, SVG, Leaflet), the same
+   values are mirrored in src/config/theme.ts — keep both in sync.
+
+   Palette logic: a true neutral charcoal/asphalt base (not navy-tinted,
+   so Cars doesn't collide with Accessories' dark-blue identity) carries
+   the site, with champagne gold as the default accent — tying back to
+   the hub's own gold+black identity. Four category-specific accents
+   (champagne/crimson/teal/amber, see src/config/categories.ts) layer on
+   top per category: Interior, Exterior, Tech, Maintenance respectively.
+
+   Token *names* below (chrome/sapphire/azure/ice/...) are inherited from
+   the template this was forked from and read by Tailwind-generated
+   utility classes across ~30 component files — only hex values changed,
+   to avoid a repo-wide class rename. `sapphire/azure/ice` now carry a
+   neutral graphite/steel gradient instead of blue.
+
+   Light/dark split — two families of "dark" tokens that mean different
+   things:
+   - `chrome*` — the brand's permanently-dark surfaces (navbar, footer,
+     hero, primary buttons/badges). These do NOT change with the theme
+     toggle, the same way a brand-colored button stays brand-colored in
+     both light and dark mode on most sites.
+   - `ink`/`frost`/`cloud`/`haze`/`mist`/`slate` — page content tokens.
+     These DO flip under `.dark` below, since they represent "page text"
+     and "page surface", which should invert with the theme. ─────────── */
+@theme {
+  --color-chrome:          #16181C; /* fixed — never flips with theme */
+  --color-chrome-light:    #22252B;
+  --color-chrome-deep:     #0C0D10;
+
+  --color-ink:             #16181C; /* primary text — flips light in dark mode */
+  --color-ink-light:       #22252B;
+  --color-ink-deep:        #0C0D10;
+  --color-ink-950:         #08090B;
+  --color-ink-900:         #1E2026;
+  --color-ink-975:         #0A0B0D;
+
+  --color-sapphire-deep:   #1C1F26; /* deep neutral graphite */
+  --color-sapphire:        #2E323A; /* mid graphite — primary buttons, links */
+  --color-azure:           #4A4F59; /* lighter steel */
+  --color-ice:             #9AA0AC; /* bright steel highlight — gradient tops, glow */
+
+  --color-champagne:       #C9A455; /* default accent + Interior category — CTAs, badges, focus */
+  --color-champagne-dark:  #AC8A42; /* accent hover */
+
+  --color-crimson:         #E63946; /* Exterior category accent */
+  --color-crimson-dark:    #C42836;
+
+  --color-teal:            #00B3A4; /* Tech category accent */
+  --color-teal-dark:       #00897E;
+
+  --color-amber:           #D98A2B; /* Maintenance category accent */
+  --color-amber-dark:      #B8721F;
+
+  --color-haze:            #F1F1F0; /* light neutral section bg — flips dark */
+  --color-frost:           #FAFAF9; /* primary page bg, warm white — flips dark */
+  --color-cloud:           #ECECEA; /* secondary page bg — flips dark */
+  --color-mist:            #DCDCDA; /* borders / dividers — flips dark */
+  --color-slate:           #5B5E63; /* muted text on light — flips dark */
+
+  --color-platinum:        #C2C2C0; /* decorative metal accent */
+  --color-whatsapp:        #25D366; /* functional, not brand */
+  --color-whatsapp-dark:   #1ebe5d;
+
+  --color-surface:         #FFFFFF; /* elevated card bg (was literal `bg-white`) — flips dark */
+
+  --font-display: "Bodoni Moda", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ── Dark mode overrides — page content tokens only, see split note above ── */
+:root.dark {
+  --color-ink:             #F5F5F4; /* page text — near-white */
+  --color-ink-light:       #D4D4D2;
+  --color-ink-deep:        #FFFFFF;
+  --color-ink-950:         #FFFFFF;
+  --color-ink-900:         #ECECE9;
+  --color-ink-975:         #FFFFFF;
+
+  --color-haze:            #17181A; /* page bg — dark charcoal */
+  --color-frost:           #131415;
+  --color-cloud:           #1D1E20;
+  --color-mist:            #2C2D30; /* borders on dark */
+  --color-slate:           #A3A3A0; /* muted text on dark */
+
+  --color-surface:         #1F2022; /* elevated card bg on dark pages */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-frost);
+  color-scheme: light;
+}
+:root.dark body {
+  color-scheme: dark;
+}
+
+/* ── Brand gradient utilities — the recurring "blue hour" gradient ──────── */
+.bg-gradient-brand {
+  background-image: linear-gradient(135deg, var(--color-chrome) 0%, var(--color-sapphire) 55%, var(--color-ice) 100%);
+}
+
+.bg-gradient-brand-deep {
+  background-image: linear-gradient(160deg, var(--color-chrome-deep) 0%, var(--color-chrome) 45%, var(--color-sapphire-deep) 100%);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(100deg, var(--color-sapphire) 0%, var(--color-azure) 45%, var(--color-ice) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Hero CSS animations — zero Framer Motion in the critical paint path ── */
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.035); }
+}
+
+@keyframes hero-shine {
+  0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  15%  { opacity: 0.35; }
+  85%  { opacity: 0.35; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes hero-card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-glow-in {
+  from { opacity: 0; }
+  to   { opacity: 0.18; }
+}
+
+.hero-breathe {
+  animation: hero-breathe 22s ease-in-out infinite;
+}
+
+.hero-shine {
+  animation: hero-shine 1.8s 0.5s ease-in-out forwards;
+}
+
+/* text fades use animation-fill-mode: both — starts hidden then fades in */
+.hero-fade-in {
+  animation: hero-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-card-entrance {
+  animation: hero-card-in 0.6s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-glow-entrance {
+  animation: hero-glow-in 2s ease forwards;
+}
+
+/* ── Hero background carousel — slow continuous zoom on every slide so
+   crossfades always land mid-motion instead of on a static frame ─────── */
+@keyframes hero-kenburns {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.14); }
+}
+
+.hero-kenburns {
+  animation: hero-kenburns 9s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns {
+    animation: none;
+  }
+}
+
+/* ── Hero CSS animations — zero Framer Motion in the critical paint path ── */
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.035); }
+}
+
+@keyframes hero-shine {
+  0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  15%  { opacity: 0.35; }
+  85%  { opacity: 0.35; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes hero-card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-glow-in {
+  from { opacity: 0; }
+  to   { opacity: 0.18; }
+}
+
+.hero-breathe {
+  animation: hero-breathe 22s ease-in-out infinite;
+}
+
+.hero-shine {
+  animation: hero-shine 1.8s 0.5s ease-in-out forwards;
+}
+
+.hero-fade-in {
+  animation: hero-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-card-entrance {
+  animation: hero-card-in 0.6s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-glow-entrance {
+  animation: hero-glow-in 2s ease forwards;
+}
+
+/* ── Navbar entrance — CSS so it never gates FCP behind JS init ─────────── */
+@keyframes nav-slide-down {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+.nav-entrance {
+  animation: nav-slide-down 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.text-gradient-animated {
+  background: linear-gradient(90deg, #ffffff 0%, #dce8fb 33%, #ffffff 66%, var(--color-frost) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-stroke-soft {
+  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.788);
+}
+
+.text-stroke-brand {
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+/* ── Perf hint for long below-fold sections — browser skips layout/paint
+   work for content that's off-screen, cutting initial render cost on
+   long pages (About, FAQs). Safe to combine with whileInView animations:
+   the browser un-skips shortly before a section nears the viewport. ─── */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 800px;
+}
+
+/* ── Accessibility — visible keyboard focus ring using the accent token ── */
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Respect reduced-motion for the raw CSS keyframe animations above ──── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-breathe,
+  .hero-shine,
+  .hero-fade-in,
+  .hero-card-entrance,
+  .hero-glow-entrance,
+  .nav-entrance {
+    animation: none;
+  }
+}
+
+.text-glow {
+  text-shadow:
+    0 0 20px rgba(111, 177, 255, 0.2),
+    0 0 40px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Instrument-panel system — the signature visual language of this
+   brand: a watch is a precision instrument, so the UI reads like one
+   (technical grid, hairlines, tabular figures) rather than a soft
+   lifestyle boutique. ─────────────────────────────────────────────── */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faint engineering-drafting grid — replaces soft color-blur "ambient"
+   backgrounds with something that reads as technical, not decorative. */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(var(--color-mist) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-mist) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-blueprint-grid-dark {
+  background-image:
+    linear-gradient(rgba(182, 194, 209, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 194, 209, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Small caps "figure label" caption — FIG. 01, REF. MG-041, etc. */
+.fig-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
+
+@keyframes seconds-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.seconds-hand {
+  animation: seconds-sweep 60s steps(60) infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seconds-hand { animation: none; }
+}
