@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="fr" dir="ltr" style="color-scheme: light;"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ── Favicons — the shared Mipador mark, same as mipador.com and
+         home.mipador.com ───────────────────────────────────────────────── -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/favicon1.svg">
+    <meta name="theme-color" content="#16181C">
+    <meta name="msapplication-TileColor" content="#16181C">
+    <meta name="application-name" content="Mipador Cars">
+    <meta name="apple-mobile-web-app-title" content="Mipador Cars">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- ── Primary meta (overridden per-page by React useSEO) ───────────── -->
+    <title>Mipador Cars — Accessoires Auto en Ligne | Maroc</title>
+    <meta name="description" content="Mipador Cars — accessoires intérieur, extérieur, technologie et entretien pour votre véhicule. Livraison partout au Maroc, paiement à la livraison, garantie incluse.">
+    <meta name="author" content="Mipador Cars">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+    <meta name="keywords" content="accessoires auto maroc, accessoires voiture maroc, housse siège auto maroc, tapis de sol maroc, galerie de toit maroc, dashcam maroc, gps voiture maroc, car accessories Morocco, buy car accessories online Morocco, seat covers Morocco, roof rack Morocco, dash cam Morocco, accessoires auto casablanca, accessoires auto rabat, accessoires auto marrakech, إكسسوارات السيارات المغرب, أغطية مقاعد المغرب, حاملة سقف المغرب, ميبادور">
+
+    <!-- ── Open Graph (default — overridden per-page) ───────────────────── -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mipador Cars">
+    <meta property="og:title" content="Mipador Cars — Accessoires Auto en Ligne | Maroc">
+    <meta property="og:description" content="Accessoires intérieur, extérieur, technologie et entretien pour votre véhicule. Livraison partout au Maroc, paiement à la livraison, garantie incluse.">
+    <!-- TODO: add /images/og-default.jpg (1200×630) once real product photography exists -->
+    <meta property="og:image" content="https://cars.mipador.com/images/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mipador Cars">
+    <meta property="og:url" content="https://cars.mipador.com">
+    <meta property="og:locale" content="fr_MA">
+    <meta property="og:locale:alternate" content="en_MA">
+    <meta property="og:locale:alternate" content="ar_MA">
+
+    <!-- ── Twitter Card (default — overridden per-page) ─────────────────── -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@mipadorcars">
+    <meta name="twitter:title" content="Mipador Cars — Accessoires Auto en Ligne | Maroc">
+    <meta name="twitter:description" content="Accessoires intérieur, extérieur, technologie et entretien pour votre véhicule. Livraison partout au Maroc.">
+    <meta name="twitter:image" content="https://cars.mipador.com/images/og-default.jpg">
+
+    <!-- ── Geo / Local SEO ───────────────────────────────────────────────── -->
+    <meta name="geo.region" content="MA">
+    <meta name="geo.placename" content="Casablanca, Morocco">
+    <meta name="geo.position" content="33.5731;-7.5898">
+    <meta name="ICBM" content="33.5731, -7.5898">
+
+    <!-- ── Canonical (default — overridden per-page) ────────────────────── -->
+    <link rel="canonical" href="https://cars.mipador.com/">
+
+    <!-- ── hreflang (default — overridden per-page) ─────────────────────── -->
+    <link rel="alternate" hreflang="en" href="https://cars.mipador.com/en/">
+    <link rel="alternate" hreflang="fr" href="https://cars.mipador.com/fr/">
+    <link rel="alternate" hreflang="ar" href="https://cars.mipador.com/ar/">
+    <link rel="alternate" hreflang="x-default" href="https://cars.mipador.com/fr/">
+
+    <!-- ── Performance: preconnect ───────────────────────────────────────── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <!-- ── Google Fonts — async (non-render-blocking) ────────────────────── -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=optional">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=optional" media="all" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=optional" /></noscript>
+
+    <!-- ── GitHub Pages SPA routing fix ────────────────────────────────────── -->
+    <script>
+      (function(l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+
+    <!-- ── Google Analytics GA4 — loaded after LCP to avoid blocking paint ──
+         TODO: replace G-XXXXXXXXXX with this brand's own GA4 measurement ID. ── -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+
+      var _gtmDone = false;
+      function _loadGTM() {
+        if (_gtmDone) return;
+        _gtmDone = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX';
+        document.head.appendChild(s);
+      }
+      function _scheduleGTM() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(_loadGTM, { timeout: 3000 });
+        } else {
+          setTimeout(_loadGTM, 2000);
+        }
+      }
+      // Fire GTM after LCP is reported so it never blocks the initial paint
+      try {
+        var _lcpObs = new PerformanceObserver(function(list) {
+          list.getEntries();
+          _lcpObs.disconnect();
+          _scheduleGTM();
+        });
+        _lcpObs.observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch(e) { _scheduleGTM(); }
+      // Hard fallback: load within 8s regardless
+      setTimeout(function() { _scheduleGTM(); }, 8000);
+    </script>
+
+    <!-- ── Global JSON-LD: Organization + LocalBusiness + WebSite ───────── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Organization", "Brand"],
+          "@id": "https://cars.mipador.com/#organization",
+          "name": "Mipador Cars",
+          "alternateName": ["Mipador", "ميبادور"],
+          "url": "https://cars.mipador.com",
+          "image": "https://cars.mipador.com/images/og-default.jpg",
+          "description": "Accessoires intérieur, extérieur, technologie et entretien pour votre véhicule, pensés pour durer. Basé à Casablanca, livré partout au Maroc.",
+          "foundingDate": "2026",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Casablanca",
+            "addressRegion": "Grand Casablanca-Settat",
+            "addressCountry": "MA"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "availableLanguage": ["English", "French", "Arabic"]
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Morocco"
+          },
+          "knowsAbout": [
+            "car accessories",
+            "seat covers",
+            "roof racks",
+            "dash cams",
+            "car detailing",
+            "accessoires auto",
+            "housses de siège",
+            "galerie de toit",
+            "إكسسوارات السيارات",
+            "حاملة سقف"
+          ],
+          "sameAs": [
+            "https://instagram.com/mipadorcars",
+            "https://tiktok.com/@mipadorcars",
+            "https://youtube.com/@mipadorcars"
+          ]
+        },
+        {
+          "@type": ["LocalBusiness", "Store"],
+          "@id": "https://cars.mipador.com/#business",
+          "name": "Mipador Cars",
+          "description": "Maison d'accessoires automobiles — intérieur, extérieur, technologie et entretien. Basée à Casablanca, Maroc. Livraison partout au Maroc.",
+          "url": "https://cars.mipador.com",
+          "image": "https://cars.mipador.com/images/og-default.jpg",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Casablanca",
+            "addressRegion": "Grand Casablanca-Settat",
+            "addressCountry": "MA"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 33.5731,
+            "longitude": -7.5898
+          },
+          "priceRange": "MAD 120 – MAD 2,400",
+          "currenciesAccepted": "MAD",
+          "paymentAccepted": "Cash on Delivery, Bank Transfer",
+          "areaServed": [
+            { "@type": "City", "name": "Casablanca", "sameAs": "https://www.wikidata.org/wiki/Q24206" },
+            { "@type": "City", "name": "Rabat",       "sameAs": "https://www.wikidata.org/wiki/Q18119" },
+            { "@type": "City", "name": "Marrakech",   "sameAs": "https://www.wikidata.org/wiki/Q101625" },
+            { "@type": "City", "name": "Tangier",     "sameAs": "https://www.wikidata.org/wiki/Q26140" },
+            { "@type": "Country", "name": "Morocco",  "sameAs": "https://www.wikidata.org/wiki/Q1028" }
+          ],
+          "hasMap": "https://www.google.com/maps?q=Casablanca,Morocco",
+          "parentOrganization": { "@id": "https://cars.mipador.com/#organization" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://cars.mipador.com/#website",
+          "url": "https://cars.mipador.com",
+          "name": "Mipador Cars",
+          "description": "Accessoires intérieur, extérieur, technologie et entretien pour votre véhicule",
+          "publisher": { "@id": "https://cars.mipador.com/#organization" },
+          "inLanguage": ["en", "fr", "ar"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://cars.mipador.com/fr/products?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script type="module" crossorigin="" src="/assets/index-lwpc5RPA.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor-i18n-DjHt9t_3.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor-motion-DLcWCn1q.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor-react-DbwivEPh.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/index-0Y66wOc2.css">
+  <link rel="modulepreload" as="script" crossorigin="" href="/assets/TermsOfService-BCRO0Lqg.js"><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script></head>
+
+  <body>
+    <div id="root"><div aria-hidden="true" class="fixed top-0 left-0 z-[9999] pointer-events-none rounded-full border border-champagne" style="transform: translateX(-100px) translateY(-100px) translateX(-50%) translateY(-50%); width: 20px; height: 20px; opacity: 0; border-width: 1px;"></div><div class="flex flex-col min-h-screen"><style>
+        @keyframes breathe1 {
+          0%, 100% { opacity: 0.5; transform: scale(1); }
+          50% { opacity: 0.85; transform: scale(1.08); }
+        }
+        .amb-orb1 { animation: breathe1 16s ease-in-out infinite; }
+      </style><div style="position: fixed; inset: 0px; z-index: 0; pointer-events: none; overflow: hidden;"><div class="absolute inset-0 bg-blueprint-grid opacity-[0.4]"></div><div class="amb-orb1" style="position: absolute; top: -15%; right: -12%; width: 46vw; height: 46vw; border-radius: 50%; background: radial-gradient(circle, rgba(30, 63, 160, 0.08) 0%, rgba(30, 63, 160, 0) 70%);"></div><div style="position: absolute; inset: 0px; background-image: url(&quot;/noise.svg&quot;); opacity: 0.03; mix-blend-mode: multiply;"></div></div><div aria-hidden="true" class="fixed top-0 left-0 right-0 z-40 h-0.5 bg-champagne origin-left transition-opacity duration-300 opacity-100" style="transform: scaleX(0);"></div><div class="fixed top-0 inset-x-0 z-30 transition-opacity duration-300 opacity-100"><div class="hidden sm:block bg-chrome-deep border-b border-white/8 overflow-hidden h-7"><div class="flex items-center h-full animate-marquee"><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Compatibilité universelle sur la plupart des articles<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Garantie sur chaque pièce<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Paiement à la livraison, partout au Maroc<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Expédié sous 24 à 48 heures<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Compatibilité universelle sur la plupart des articles<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Garantie sur chaque pièce<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Paiement à la livraison, partout au Maroc<span class="text-champagne/50">✦</span></span><span class="shrink-0 flex items-center gap-6 font-mono text-[9.5px] tracking-[0.15em] text-white/55 uppercase px-6">Expédié sous 24 à 48 heures<span class="text-champagne/50">✦</span></span></div></div><nav class="nav-entrance bg-chrome border-b border-white/10"><div class="flex items-center justify-between h-20 px-4 sm:px-6"><a class="shrink-0 flex items-center gap-2.5" aria-label="Mipador Cars" href="/fr" data-discover="true"><img sizes="183px" alt="Mipador" width="183" height="28" class="h-7 sm:h-8 w-auto object-contain" srcset="/images/LogoNav@1x.webp 200w, /images/LogoNav.webp 400w" src="/images/LogoNav.webp" style="filter: brightness(0) invert(1);"><span class="font-display leading-none text-white/60 text-[8.5px] tracking-[0.4em] uppercase">Cars</span></a><div class="hidden lg:flex items-center gap-7"><div class="relative group py-2"><a class="relative flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 text-white/75 hover:text-white" href="/fr/products" data-discover="true">Collection<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down transition-transform duration-200 group-hover:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><span class="absolute -bottom-2 left-0 h-px bg-champagne transition-all duration-300 w-0 group-hover:w-full"></span></a><div class="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-40"><div class="bg-chrome border border-white/10 rounded-lg shadow-2xl p-3 grid grid-cols-2 gap-1 w-[380px]"><a class="px-3 py-2.5 rounded-md hover:bg-white/8 text-white/75 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors" href="/fr/products?category=interior" data-discover="true">Intérieur</a><a class="px-3 py-2.5 rounded-md hover:bg-white/8 text-white/75 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors" href="/fr/products?category=exterior" data-discover="true">Extérieur</a><a class="px-3 py-2.5 rounded-md hover:bg-white/8 text-white/75 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors" href="/fr/products?category=tech" data-discover="true">Technologie</a><a class="px-3 py-2.5 rounded-md hover:bg-white/8 text-white/75 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-colors" href="/fr/products?category=maintenance" data-discover="true">Entretien</a></div></div></div><a class="relative text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 group text-white/75 hover:text-white" href="/fr/tools/find-your-match" data-discover="true">Trouvez Votre Configuration<span class="absolute -bottom-2 left-0 h-px bg-champagne transition-all duration-300 w-0 group-hover:w-full"></span></a><a class="relative text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 group text-white/75 hover:text-white" href="/fr/about" data-discover="true">À propos<span class="absolute -bottom-2 left-0 h-px bg-champagne transition-all duration-300 w-0 group-hover:w-full"></span></a><a class="relative text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 group text-white/75 hover:text-white" href="/fr/contact" data-discover="true">Contact<span class="absolute -bottom-2 left-0 h-px bg-champagne transition-all duration-300 w-0 group-hover:w-full"></span></a></div><div class="flex items-center gap-2 sm:gap-2.5"><div class="hidden md:flex items-center gap-1.5 border border-white/12 rounded-md px-2.5 py-1.5 font-mono text-[10.5px] text-white/75 tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>17:33:09</div><div class="relative z-40"><button class="group flex items-center rounded-md border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/25 transition-all duration-300 p-2" aria-label="Français"><img alt="Français" class="w-4 h-4 rounded-sm object-cover" src="/flags/fr.png"></button></div><button aria-label="Switch to dark mode" class="w-10 h-10 flex items-center justify-center rounded-md border border-white/12 text-white/70 hover:text-white hover:border-white/25 hover:bg-white/5 transition-colors hidden md:flex"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button><a aria-label="Liste de Souhaits" class="hidden md:flex relative w-10 h-10 items-center justify-center rounded-md border border-white/12 text-white/70 hover:text-white hover:border-white/25 hover:bg-white/5 transition-colors" href="/fr/wishlist" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg></a><button aria-label="Ouvrir le panier" class="hidden md:flex relative w-10 h-10 items-center justify-center rounded-md border border-white/12 text-white/70 hover:text-white hover:border-white/25 hover:bg-white/5 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg></button><a class="hidden lg:flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em] px-4 py-2.5 rounded-md bg-champagne text-ink hover:bg-champagne-dark transition-colors" href="/fr/products" data-discover="true">Découvrir</a><button class="lg:hidden w-10 h-10 flex items-center justify-center rounded-md border border-white/12 text-white transition-colors hover:bg-white/5" aria-label="Basculer le menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></nav></div><a href="https://wa.me/212600000000?text=Hello%20Mipador%20Cars%2C%20I%20have%20a%20question%20about%20%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Discutez avec nous sur WhatsApp" class="fixed bottom-6 right-6 z-[50] group" tabindex="0" style="opacity: 0; transform: translateY(20px) scale(0.5);"><span class="absolute inset-0 rounded-full bg-whatsapp" aria-hidden="true" style="opacity: 0.4; transform: none;"></span><div class="relative w-14 h-14 rounded-full bg-whatsapp shadow-lg flex items-center justify-center hover:bg-whatsapp-dark transition-colors"><svg viewBox="0 0 24 24" fill="white" class="w-7 h-7" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg></div><span class="absolute bottom-full mb-2.5 right-0 bg-chrome text-white text-[9px] font-black uppercase tracking-widest px-3 py-2 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" aria-hidden="true">Discutez avec nous sur WhatsApp</span></a><main class="flex-1 relative z-10" style="opacity: 1; transform: none;"><div class="min-h-screen bg-frost font-sans text-ink antialiased"><main class="max-w-2xl mx-auto px-8 py-32 md:py-48"><header class="mb-24"><p class="text-[10px] font-black uppercase tracking-[0.4em] text-ink/65 mb-8">Mipador Cars · Legal</p><h1 class="text-5xl font-black tracking-tight leading-tight mb-8 text-ink">Terms of<br><span class="text-ink/65 font-light italic">Service</span></h1><div class="h-px w-16 bg-champagne/40 mb-10"></div><p class="text-ink/65 font-light leading-relaxed italic text-sm">"A car accessory shouldn't perform for you. It should just work."<span class="not-italic block mt-1 text-ink/65 text-xs">— Mipador Cars</span></p></header><article class="space-y-16"><div class="space-y-3 border-t border-ink/8 pt-10"><h2 class="text-[10px] font-black tracking-widest uppercase text-ink/65">01 / The relationship</h2><p class="text-ink/65 font-light leading-relaxed text-sm">By visiting Mipador Cars, you enter a space built on mutual respect — for fit, for honest craft, and for the people who value both. These terms exist not as a wall between us, but as a shared understanding.</p></div><div class="space-y-3 border-t border-ink/8 pt-10"><h2 class="text-[10px] font-black tracking-widest uppercase text-ink/65">02 / Our work</h2><p class="text-ink/65 font-light leading-relaxed text-sm">Every design, photograph, and piece of brand language on this site belongs to Mipador Cars. It was made slowly and with care. Unauthorized reproduction or commercial imitation breaks that trust — and we take it seriously.</p></div><div class="space-y-3 border-t border-ink/8 pt-10"><h2 class="text-[10px] font-black tracking-widest uppercase text-ink/65">03 / Your orders</h2><p class="text-ink/65 font-light leading-relaxed text-sm">When you place an order, you're entering a direct relationship with us. We'll always communicate honestly about lead times, availability, and any delays. Fitment gets checked properly — we'll never rush what shouldn't be rushed.</p></div><div class="space-y-3 border-t border-ink/8 pt-10"><h2 class="text-[10px] font-black tracking-widest uppercase text-ink/65">04 / Limitation</h2><p class="text-ink/65 font-light leading-relaxed text-sm">We stand behind everything we make. But we cannot be held responsible for damage caused by misuse, extreme conditions, or events outside normal daily use. Our gear is built for real roads — use it that way.</p></div><div class="space-y-3 border-t border-ink/8 pt-10"><h2 class="text-[10px] font-black tracking-widest uppercase text-ink/65">05 / Evolution</h2><p class="text-ink/65 font-light leading-relaxed text-sm">Mipador Cars is a living brand. These terms may evolve as we do. When they change, we'll say so clearly — no fine print, no surprises.</p></div><div class="pt-8"><p class="text-[10px] text-ink/65 tracking-widest uppercase">Last updated · 2026 · Mipador Cars</p></div></article></main></div></main><footer class="relative z-10 w-full bg-chrome-deep pt-20 pb-8 px-6 md:px-12 border-t border-white/8"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-y-14 gap-x-10 mb-16"><div class="col-span-1 sm:col-span-2 lg:col-span-2 lg:pr-8" style="opacity: 0; transform: translateY(20px);"><a class="inline-flex items-center gap-2.5 mb-6" href="/fr/" data-discover="true"><img sizes="285px" alt="Mipador" width="285" height="64" class="h-8 w-auto object-contain" srcset="/images/LogoFooter@1x.webp 300w, /images/LogoFooter@2x.webp 450w, /images/LogoFooter.webp 600w" src="/images/LogoFooter.webp" style="filter: brightness(0) invert(1);"><span class="font-display leading-none text-white/60 text-[9px] tracking-[0.4em] uppercase">Cars</span></a><p class="text-sm text-white/65 leading-relaxed max-w-xs">Intérieur, extérieur, technologie et entretien essentiels — des accessoires pensés, livrés partout au Maroc.</p><div class="flex items-center gap-2.5 mt-8"><a href="https://instagram.com/mipadorcars" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 flex items-center justify-center rounded-sm border border-white/12 text-white/65 hover:text-white hover:border-white/30 transition-all duration-300"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a><a href="https://tiktok.com/@mipadorcars" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-8 h-8 flex items-center justify-center rounded-sm border border-white/12 text-white/65 hover:text-white hover:border-white/30 transition-all duration-300"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"></path></svg></a><a href="https://youtube.com/@mipadorcars" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 flex items-center justify-center rounded-sm border border-white/12 text-white/65 hover:text-white hover:border-white/30 transition-all duration-300"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 flex items-center justify-center rounded-sm border border-white/12 text-white/65 hover:text-white hover:border-white/30 transition-all duration-300"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"></path></svg></a></div></div><div style="opacity: 0; transform: translateY(20px);"><p class="fig-label text-white/50 mb-6">Collection</p><ul class="space-y-4"><li><a class="transition-colors duration-200 text-sm text-white/65 hover:text-white" href="/fr/products" data-discover="true">Tous les Produits</a></li><li><a class="transition-colors duration-200 text-sm text-white/65 hover:text-white" href="/fr/wishlist" data-discover="true">Liste de Souhaits</a></li><li><a class="text-sm text-white/65 hover:text-white transition-colors duration-200" href="/fr/products?category=interior" data-discover="true">Intérieur</a></li><li><a class="text-sm text-white/65 hover:text-white transition-colors duration-200" href="/fr/products?category=exterior" data-discover="true">Extérieur</a></li><li><a class="text-sm text-white/65 hover:text-white transition-colors duration-200" href="/fr/products?tag=new" data-discover="true">Nouveautés</a></li></ul></div><div style="opacity: 0; transform: translateY(20px);"><p class="fig-label text-white/50 mb-6">Studio</p><ul class="space-y-4"><li><a class="transition-colors duration-200 text-sm text-white/65 hover:text-white" href="/fr/about" data-discover="true">Notre Histoire</a></li><li><a class="text-sm text-white/65 hover:text-white transition-colors duration-200" href="/fr/about#craft" data-discover="true">Matériaux &amp; Savoir-faire</a></li><li><a class="transition-colors duration-200 text-sm text-white/65 hover:text-white" href="/fr/contact" data-discover="true">Contact</a></li><li><a class="transition-colors duration-200 text-sm text-white/65 hover:text-white" href="/fr/faqs" data-discover="true">FAQ</a></li></ul></div><div class="col-span-1 sm:col-span-2 lg:col-span-2 lg:pl-8" style="opacity: 0; transform: translateY(20px);"><p class="fig-label text-white/50 mb-6">Le Journal Mipador</p><p class="text-sm text-white/65 leading-relaxed mb-6">Des nouvelles des arrivages dans chaque catégorie — pas de spam, juste du bon équipement.</p><form class="flex flex-col gap-3"><input placeholder="votre@email.com" class="w-full bg-white/5 border border-white/12 rounded-sm px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white/30 transition-colors" type="email" value=""><button type="submit" class="w-full bg-champagne text-ink text-[10px] font-black uppercase tracking-widest py-3.5 rounded-sm hover:bg-champagne-dark active:scale-95 transition-all duration-300">S'abonner</button></form></div></div><div class="pt-8 border-t border-white/8 flex flex-col md:flex-row justify-between items-center gap-4"><p class="font-mono text-[10.5px] text-white/50 tracking-wide">© 2026 Mipador Cars. Tous droits réservés.</p><div class="flex gap-6 text-xs text-white/65"><a class="hover:text-white transition-colors" href="/fr/privacy-policy" data-discover="true">Politique de Confidentialité</a><a class="hover:text-white transition-colors" href="/fr/terms-of-service" data-discover="true">Conditions Générales</a><a class="hover:text-white transition-colors" href="/fr/refund-policy" data-discover="true">Politique de Remboursement</a></div></div></div></footer></div></div>
+  
+
+</body></html>
