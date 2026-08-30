@@ -74,10 +74,10 @@ const RefundPolicy = () => {
                 Write to us and we'll respond within 24 hours.
               </p>
               <a
-                href="mailto:contact@mipador.com"
+                href="mailto:mipadorofficial@gmail.com"
                 className="text-white font-black text-sm uppercase tracking-widest border-b border-white/30 hover:border-white transition-colors pb-0.5"
               >
-                contact@mipador.com
+                mipadorofficial@gmail.com
               </a>
             </div>
 

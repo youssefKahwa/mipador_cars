@@ -30,7 +30,7 @@ const ContactInfo: React.FC = () => (
           <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate">
             Email
           </h4>
-          <p className="font-semibold text-sapphire-deep">contact@mipador.com</p>
+          <p className="font-semibold text-sapphire-deep">mipadorofficial@gmail.com</p>
         </div>
       </div>
 

@@ -146,7 +146,7 @@ const FaqsPage: React.FC = () => {
         >
           <p className="text-ink/65 text-sm mb-2">{t("faqs.stillQuestion")}</p>
           <a
-            href="mailto:contact@mipador.com"
+            href="mailto:mipadorofficial@gmail.com"
             className="text-ink font-black text-sm uppercase tracking-widest border-b border-ink/30 hover:border-ink transition-colors pb-0.5"
           >
             {t("faqs.writeDirectly")}

@@ -47,7 +47,7 @@ const PrivacyPolicy = () => {
               number: "04",
               label: "Your rights",
               title: "Always in control",
-              body: "You can request to see, correct, or delete any data we hold about you at any time. Write to us at contact@mipador.com and we'll respond within 48 hours.",
+              body: "You can request to see, correct, or delete any data we hold about you at any time. Write to us at mipadorofficial@gmail.com and we'll respond within 48 hours.",
             },
           ].map((s) => (
             <section
